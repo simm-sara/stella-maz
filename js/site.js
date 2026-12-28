@@ -33,62 +33,82 @@
     obs.observe(ciclo);
   }
 
-  /* pista: a raia de fora é o treino que se vê; a de dentro, o que faz ele funcionar */
+  /* pista: uma volta por fora (o treino que se vê), depois uma por dentro (o que faz ele funcionar) */
   var svg = document.getElementById('pista-svg');
   if(!svg) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var fora = document.getElementById('corredor'), dentro = document.getElementById('corredor-dentro'), corte = document.getElementById('corte');
-  var tFora = document.getElementById('pista-fora'), tDentro = document.getElementById('pista-dentro'), tFrase = document.getElementById('pista-frase');
-  var gEst = document.getElementById('estacoes');
-  var pares = [
-    ['Corrida','Biomecânica','como cada passada chega ao corpo'],
-    ['Musculação','Fisiologia','como o músculo se adapta à carga'],
-    ['CrossFit','Força','o que sustenta cada movimento']
+  var corredor = document.getElementById('corredor'), gEst = document.getElementById('estacoes'), gTexto = document.getElementById('pista-texto');
+  var rotulo = document.getElementById('pista-rotulo'), palavra = document.getElementById('pista-palavra'), frase = document.getElementById('pista-frase');
+  var voltas = [
+    {nome:'por fora', r:140, cor:'#ffffff', raia:document.getElementById('raia-fora'), textos:[
+      ['Corrida','constância antes de distância'],
+      ['Musculação','carga que sobe sem pressa'],
+      ['CrossFit','a escala certa para cada pessoa']]},
+    {nome:'por dentro', r:86, cor:'#d3e3cf', raia:document.getElementById('raia-dentro'), textos:[
+      ['Biomecânica','como o seu corpo se move'],
+      ['Fisiologia','como o seu corpo se adapta'],
+      ['Força','o que sustenta todo movimento']]}
   ];
-  var RF = 140, RD = 86, MEIA = 120, CURVA = Math.PI*RF, L = 4*MEIA + 2*CURVA, atual = -1;
-  /* posição na raia de raio r, medida pela raia de fora, para os dois pontos andarem alinhados */
-  function ponto(d, r){
-    var a;
+  var TRECHO = 4000, TROCA = 900, MEIA = 120, atual = '';
+  /* ponto na raia de raio r, com f de 0 a 1 a partir do meio da reta de cima */
+  function ponto(f, r){
+    var curva = Math.PI*r, d = f*(4*MEIA + 2*curva), a;
     if(d < MEIA) return [400 + d, 190 - r];
     d -= MEIA;
-    if(d < CURVA){ a = d/RF; return [400 + MEIA + r*Math.sin(a), 190 - r*Math.cos(a)]; }
-    d -= CURVA;
+    if(d < curva){ a = d/r; return [400 + MEIA + r*Math.sin(a), 190 - r*Math.cos(a)]; }
+    d -= curva;
     if(d < 2*MEIA) return [400 + MEIA - d, 190 + r];
     d -= 2*MEIA;
-    if(d < CURVA){ a = d/RF; return [400 - MEIA - r*Math.sin(a), 190 + r*Math.cos(a)]; }
-    return [400 - MEIA + d - CURVA, 190 - r];
+    if(d < curva){ a = d/r; return [400 - MEIA - r*Math.sin(a), 190 + r*Math.cos(a)]; }
+    return [400 - MEIA + d - curva, 190 - r];
   }
-  function marca(p, cor){
-    var c = document.createElementNS(NS,'circle');
-    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r',5);
-    c.setAttribute('fill','#111111'); c.setAttribute('stroke',cor); c.setAttribute('stroke-width','2');
-    gEst.appendChild(c);
-  }
-  pares.forEach(function(_,i){
-    var d = L*i/pares.length;
-    marca(ponto(d, RF), '#ffffff'); marca(ponto(d, RD), '#d3e3cf');
+  voltas.forEach(function(v){
+    v.marcas = v.textos.map(function(_, i){
+      var p = ponto(i/v.textos.length, v.r), c = document.createElementNS(NS,'circle');
+      c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r',5);
+      c.setAttribute('fill','#111111'); c.setAttribute('stroke',v.cor); c.setAttribute('stroke-width','2');
+      c.setAttribute('class','pista__raia');
+      gEst.appendChild(c); return c;
+    });
   });
-  function mover(d){
-    var f = ponto(d, RF), n = ponto(d, RD), i = Math.floor(d/L*pares.length);
-    fora.setAttribute('cx',f[0]); fora.setAttribute('cy',f[1]);
-    dentro.setAttribute('cx',n[0]); dentro.setAttribute('cy',n[1]);
-    corte.setAttribute('x1',f[0]); corte.setAttribute('y1',f[1]);
-    corte.setAttribute('x2',n[0]); corte.setAttribute('y2',n[1]);
-    if(i === atual) return; atual = i;
-    tFora.textContent = pares[i][0]; tDentro.textContent = pares[i][1]; tFrase.textContent = pares[i][2];
+  function mostrar(v, i){
+    if(atual === v + '-' + i) return; atual = v + '-' + i;
+    voltas.forEach(function(o, k){
+      [o.raia].concat(o.marcas).forEach(function(e){ e.style.opacity = k === v ? 1 : .3; });
+    });
+    rotulo.textContent = voltas[v].nome;
+    palavra.textContent = voltas[v].textos[i][0]; palavra.setAttribute('fill', voltas[v].cor);
+    frase.textContent = voltas[v].textos[i][1];
+    corredor.setAttribute('fill', voltas[v].cor);
+    if(!calmo && gTexto.animate) gTexto.animate([{opacity:0},{opacity:1}], {duration:400, easing:'ease-out'});
+  }
+  function mover(t){
+    var volta = 3*TRECHO, ciclo = volta + TROCA;
+    t = t % (2*ciclo);
+    var v = t < ciclo ? 0 : 1, u = t - v*ciclo, p;
+    if(u < volta){
+      p = ponto(u/volta, voltas[v].r);
+      mostrar(v, Math.floor(u/TRECHO));
+    } else {
+      /* troca de raia, na reta de cima */
+      var k = (u - volta)/TROCA; k = k*k*(3 - 2*k);
+      p = [400, 190 - (voltas[v].r + (voltas[1-v].r - voltas[v].r)*k)];
+      mostrar(1-v, 0);
+    }
+    corredor.setAttribute('cx',p[0]); corredor.setAttribute('cy',p[1]);
   }
   mover(0);
   if(calmo) return;
   var t0 = null, visivel = false, acumulado = 0;
-  function volta(t){
+  function quadro(t){
     if(!visivel){ t0 = null; return; }
     if(t0 !== null) acumulado += Math.min(t - t0, 100);
     t0 = t;
-    mover((acumulado/1000*90) % L);
-    requestAnimationFrame(volta);
+    mover(acumulado);
+    requestAnimationFrame(quadro);
   }
   new IntersectionObserver(function(es){
     var v = es[es.length-1].isIntersecting;
-    if(v && !visivel){ visivel = true; requestAnimationFrame(volta); } else { visivel = v; }
+    if(v && !visivel){ visivel = true; requestAnimationFrame(quadro); } else { visivel = v; }
   }).observe(svg);
 })();

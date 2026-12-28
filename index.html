@@ -120,18 +120,14 @@
           <rect x="158" y="68" width="484" height="244" rx="122"/>
           <rect x="176" y="86" width="448" height="208" rx="104"/>
         </g>
-        <rect x="140" y="50" width="520" height="280" rx="140" fill="none" stroke="#ffffff" stroke-width="2"/>
-        <rect x="194" y="104" width="412" height="172" rx="86" fill="none" stroke="#d3e3cf" stroke-width="2"/>
+        <rect id="raia-fora" class="pista__raia" x="140" y="50" width="520" height="280" rx="140" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <rect id="raia-dentro" class="pista__raia" x="194" y="104" width="412" height="172" rx="86" fill="none" stroke="#d3e3cf" stroke-width="2"/>
         <g id="estacoes"></g>
-        <line id="corte" x1="400" y1="50" x2="400" y2="104" stroke="#ffffff" stroke-width="2"/>
         <circle id="corredor" r="10" fill="#ffffff" stroke="#111111" stroke-width="4" cx="400" cy="50"/>
-        <circle id="corredor-dentro" r="10" fill="#d3e3cf" stroke="#111111" stroke-width="4" cx="400" cy="104"/>
-        <g text-anchor="middle">
-          <text x="306" y="160" class="pista__rotulo" fill="#b4b4b2">por fora</text>
-          <text x="306" y="192" class="pista__palavra" id="pista-fora" fill="#ffffff">Corrida</text>
-          <text x="494" y="160" class="pista__rotulo" fill="#b4b4b2">por dentro</text>
-          <text x="494" y="192" class="pista__palavra" id="pista-dentro" fill="#d3e3cf">Biomecânica</text>
-          <text x="400" y="236" class="pista__frase" id="pista-frase" fill="#ffffff">como cada passada chega ao corpo</text>
+        <g id="pista-texto" text-anchor="middle">
+          <text x="400" y="156" class="pista__rotulo" id="pista-rotulo" fill="#b4b4b2">por fora</text>
+          <text x="400" y="196" class="pista__palavra" id="pista-palavra" fill="#ffffff">Corrida</text>
+          <text x="400" y="230" class="pista__frase" id="pista-frase" fill="#ffffff">constância antes de distância</text>
         </g>
       </svg>
     </div>
