@@ -1,8 +1,10 @@
 # stella-maz
 
-Site da Stella Maz, educadora física: força e fisiologia aplicadas a quem quer treinar por muitos anos. O site é o hub da marca, e o Own Your Pace (guia de corrida) é um dos produtos dentro dele.
+Site da Stella Maz, educadora física: força e fisiologia aplicadas a quem quer treinar por muitos anos. O site é o hub da marca, com a consultoria em primeiro plano e o Corra de Boa (guia de corrida) como produto separado.
 
-É uma página estática, sem build: `index.html` na raiz e as imagens em `img/`.
+São três páginas estáticas, sem build. O cabeçalho e o rodapé se repetem nas três: ao mudar um link, mude em todas.
+
+O visual segue a [identidade visual 2027](https://claude.ai/artifact/9y4FZniHYTpn696j5eVKSU): preto e branco na frente, um pastel por seção e a fibra do logo como grafismo. Os textos são sempre a Stella falando em primeira pessoa.
 
 ## Publicar no GitHub Pages
 
@@ -18,27 +20,33 @@ O arquivo `.nojekyll` faz o Pages servir os arquivos como estão, sem processar 
 1. Em **Settings → Pages → Custom domain**, informe o domínio (por exemplo, `stellamaz.com.br`). O GitHub cria o arquivo `CNAME` no repositório.
 2. No provedor do domínio, aponte o DNS para o GitHub Pages, como explica a [documentação do GitHub](https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site).
 3. Marque **Enforce HTTPS** quando a opção aparecer.
-4. Troque o endereço nas tags `og:url` e `og:image` do `index.html` pelo domínio novo.
+4. Troque o endereço nas tags `og:url` e `og:image` das três páginas pelo domínio novo.
 
 ## Estrutura
 
 | Arquivo | O que é |
 |---|---|
-| `index.html` | O site inteiro: estrutura, estilos e scripts |
-| `img/logo-branco.svg` | Logo oficial em branco (topo e rodapé) |
-| `img/favicon.svg` | Ícone da aba, feito a partir do símbolo do logo |
-| `img/stella-*.jpg` | Fotos da Stella, tratadas em P&B com pretos puxados para o petróleo |
-| `img/*.jpg` (demais) | Fotos de banco de imagem (Pexels), provisórias |
+| `index.html` | Página inicial |
+| `consultoria.html` | Página da consultoria |
+| `corra-de-boa.html` | Página do guia, com a compra marcada como "em breve" |
+| `css/site.css`, `js/site.js` | Estilos e scripts das três páginas |
+| `fonts/` | Archivo (títulos e textos), Fragment Mono (medidas) e Reenie Beanie (nota à mão) |
+| `img/logo-*.svg`, `img/favicon.svg` | Logo oficial e ícone da aba |
+| `img/stella-*.webp` | Fotos da Stella tratadas em preto e branco |
+| `img/recorte-preto.svg`, `img/ondas-preto.svg` | Grafismos que saem do símbolo do logo |
+| `img/simbolo-*.svg`, `img/stella-reticula.svg` | Símbolo e figura em pontos usados nas aberturas |
+| `img/corra-de-boa.svg` | Selo do guia de corrida |
+| `img/compartilhar.jpg` | Imagem que aparece quando o link é compartilhado |
 
-## Antes de divulgar o site
+## Abrir a venda do Corra de Boa
 
-Conteúdos que ainda são provisórios no `index.html`:
+Em `corra-de-boa.html`, o cartão de compra tem um comentário que explica onde colocar o link de pagamento. Tire também a fita "em breve" dessa página e da inicial.
 
-- [ ] Número de WhatsApp no botão "Começar o aquecimento" (hoje o link é `https://wa.me/` sem número)
-- [ ] Links reais do Instagram e do YouTube (topo e contato)
-- [ ] Depoimentos: confirmar se são reais ou trocar
-- [ ] Planos de acompanhamento (formatos, valores, vagas) e o texto "Presencial ou online"
-- [ ] Own Your Pace: turma aberta ou só lista de interesse
-- [ ] Seção "Isso funciona?": pelo guia de estratégia, entra no ar só com 3 episódios prontos
-- [ ] Fotos reais da Stella no hero, no carrossel do Own Your Pace e na faixa "Ciência, não tendência"
-- [ ] Página de política de privacidade (o link do rodapé ainda não leva a lugar nenhum)
+## A definir
+
+- [ ] Plataforma e link de compra do Corra de Boa
+- [ ] Número comercial de WhatsApp. Até lá, os botões de contato abrem uma mensagem para @movingstella no Instagram
+- [ ] Valores da consultoria e do Corra de Boa, que ficaram fora do site
+- [ ] Página da série "Isso funciona?", que entra quando houver 3 episódios prontos
+- [ ] Depoimentos confirmados, com autorização de quem escreveu
+- [ ] Canal do YouTube
