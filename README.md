@@ -40,7 +40,7 @@ O arquivo `.nojekyll` faz o Pages servir os arquivos como estão, sem processar 
 
 ## Abrir a venda do Corra de Boa
 
-Em `corra-de-boa.html`, o cartão de compra tem um comentário que explica como trocar o botão desativado pelo link de pagamento. Tire também as etiquetas "Em breve" dessa página e da inicial.
+Em `corra-de-boa.html`, o cartão de compra tem um comentário que explica onde colocar o link de pagamento. Tire também a fita "em breve" dessa página e da inicial.
 
 ## A definir
 

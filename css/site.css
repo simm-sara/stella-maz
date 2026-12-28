@@ -184,12 +184,58 @@ section{scroll-margin-top:72px}
 .compra{background:var(--pessego)}
 .compra .itens li{border-color:rgb(17 17 17 / .22)}
 .compra__lado{display:grid;gap:24px;justify-items:start;align-content:start}
-.etiqueta{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--branco);color:var(--preto);font-weight:600;font-size:15px;line-height:1.2}
-.compra__cartao{background:var(--branco);padding:clamp(24px,3.2vw,40px);display:grid;gap:24px}
+.compra__cartao{position:relative;background:var(--branco);padding:clamp(24px,3.2vw,40px);display:grid;gap:24px}
 .compra .itens li{border-color:var(--linha)}
-.botao--breve,.botao--breve:hover{background:var(--papel);color:var(--grafite);border:0;font-family:inherit;width:100%}
 .elo{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .passos{counter-reset:p}
 .passos li{counter-increment:p;display:grid;gap:4px;padding:18px 0;border-top:1px solid #3a3a3a}
 .cabeca-i{margin-bottom:clamp(36px,4.5vw,56px)}
 .nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+
+/* fita de chegada: marca o que ainda não abriu */
+.fita{position:absolute;z-index:2;display:flex;justify-content:center;gap:2.2em;overflow:hidden;background:var(--preto);color:var(--branco);font:400 15px/1 var(--medida);padding:11px 0;white-space:nowrap}
+.fita span{flex:none}
+.fita span+span::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--pessego);margin-right:2.2em;vertical-align:.08em}
+.fita--arte{left:-6%;right:-6%;bottom:13%;transform:rotate(-5deg);background:var(--branco);color:var(--preto)}
+.compra__cartao .fita{left:-20px;right:-20px;top:26px;transform:rotate(-2deg)}
+.compra__cartao{padding-top:96px}
+.linhas--n{counter-reset:l}
+.linhas--n > li{counter-increment:l}
+.linhas--n .subtitulo::before{content:counter(l);font:400 14px/1.4 var(--medida);display:inline-block;width:2em}
+.partes{display:grid}
+.partes__lado{background:var(--papel);padding:var(--secao) var(--margem)}
+.partes__lado > div{display:grid;gap:24px;align-content:start}
+.partes__lado .suave{max-width:46ch}
+.partes__lado .itens{margin-top:12px}
+.partes__lado .itens li{border-color:#cfcfcb}
+.partes__lado--eu{background:var(--preto);color:var(--branco)}
+.partes__lado--eu .suave{color:#b9b9b6}
+.partes__lado--eu .itens li{border-color:#3a3a3a}
+@media (min-width:821px){.partes{grid-template-columns:1fr 1fr}
+  .partes__lado{padding:var(--secao) max(48px,calc((100vw - 1296px)/2 + 48px)) var(--secao) 64px}
+  .partes__lado--eu{padding:var(--secao) 64px var(--secao) max(48px,calc((100vw - 1296px)/2 + 48px))}}
+.formatos{display:grid;gap:16px}
+.formato{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:120px;min-height:380px;padding:clamp(24px,3vw,40px)}
+.formato p{max-width:30ch;font-size:18px;line-height:1.45}
+.formato--salvia{background:var(--salvia)}
+.formato--papel{background:var(--papel)}
+.formato__arte{position:absolute;z-index:-1;max-width:none}
+.formato--salvia .formato__arte{width:420px;right:-90px;top:-50px}
+.formato--papel .formato__arte{height:165%;width:auto;right:-3%;top:6%}
+.formato--papel p{max-width:21ch}
+.pontual{display:grid;gap:16px;margin-top:56px}
+.pontual__texto{display:grid;gap:8px;align-content:center;padding-bottom:16px}
+.pontual__texto p{max-width:30ch}
+.pontual article{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;min-height:180px;padding:clamp(24px,2.4vw,32px);border:1.5px solid var(--preto)}
+.pontual article > div{display:grid;gap:8px}
+.pontual h4{margin:0}
+.pontual img{width:72px;height:104px;object-fit:contain}
+@media (max-width:599px){
+  .formato{align-content:start;gap:12px;min-height:420px}
+  .formato--salvia .formato__arte{width:340px;right:-70px;top:190px}
+  .formato--papel{min-height:520px}
+  .formato--papel .formato__arte{height:680px;right:50%;top:190px;transform:translateX(50%)}
+  .formato--salvia p,.formato--papel p{max-width:30ch}
+}
+@media (min-width:600px){.pontual{grid-template-columns:1fr 1fr}.pontual__texto{grid-column:1/-1}}
+@media (min-width:1280px){.formatos{grid-template-columns:1.35fr 1fr}.pontual{grid-template-columns:repeat(3,1fr)}.pontual__texto{grid-column:auto}}
