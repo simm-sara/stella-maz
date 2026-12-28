@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stella Maz</title>
 <meta name="description" content="Uso força e fisiologia para você treinar por muitos anos. Consultoria online, personal e o Corra de Boa, meu guia para começar a correr.">
-<meta name="theme-color" content="#eaeae8">
+<meta name="theme-color" content="#f3f3f1">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -14,150 +14,7 @@
 <meta property="og:url" content="https://simm-sara.github.io/stella-maz/">
 <meta property="og:image" content="https://simm-sara.github.io/stella-maz/img/compartilhar.jpg">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Identidade visual 2027. Preto e branco na frente, um pastel por seção, fibra do logo como grafismo.
-   Guia: https://claude.ai/artifact/9y4FZniHYTpn696j5eVKSU */
-@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Fragment Mono";src:url(fonts/fragment-mono.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Reenie Beanie";src:url(fonts/reenie-beanie.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{
-  --preto:#111111; --branco:#ffffff; --papel:#f3f3f1; --grafite:#5c5c5c; --linha:#d9d9d6;
-  --salvia:#d3e3cf; --pessego:#f6d6c6; --lilas:#d9d0ee; --nevoa:#cbdcea; --verde-fundo:#1f4033;
-  --estudio:#eaeae8; /* fundo da foto de abertura */
-  --texto:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --medida:"Fragment Mono",ui-monospace,Menlo,monospace;
-  --nota:"Reenie Beanie","Comic Sans MS",cursive;
-  --margem:24px; --secao:80px;
-}
-@media (min-width:821px){:root{--margem:48px;--secao:120px}}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--branco);color:var(--preto);font:400 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased}
-@media (min-width:821px){body{font-size:18px}}
-h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
-ul,ol{list-style:none}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-section{scroll-margin-top:72px}
-
-.miolo{max-width:1296px;margin-inline:auto;
-  padding-left:max(var(--margem),env(safe-area-inset-left,0px));padding-right:max(var(--margem),env(safe-area-inset-right,0px))}
-.secao{padding-block:var(--secao)}
-.display{font-weight:700;font-size:clamp(44px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.titulo{font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-.subtitulo{font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.2;letter-spacing:-.02em}
-.corpo{max-width:56ch;text-wrap:pretty}
-.apoio{font-size:16px;line-height:1.5}
-.suave{color:var(--grafite)}
-.medida{font:400 14px/1.4 var(--medida)}
-.nota{font:400 clamp(28px,7.6vw,34px)/1 var(--nota)}
-
-.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;
-  background:var(--preto);color:var(--branco);font-weight:600;font-size:16px;line-height:1;text-decoration:none;transition:background-color .2s,color .2s}
-.botao:hover{background:var(--verde-fundo);color:var(--branco)}
-.botao--claro{background:var(--branco);color:var(--preto)}
-.botao--claro:hover{background:var(--salvia);color:var(--preto)}
-.botao svg{width:16px;height:16px}
-
-/* ---------- topo ---------- */
-.topo{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:transform .3s ease,background-color .3s ease}
-.topo.rolou{background:var(--branco)}
-.topo.some:not(:focus-within){transform:translateY(-100%)}
-.topo__linha{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
-.logo{width:190px;height:auto}
-.nav{display:flex;align-items:center;gap:30px;font-weight:500;font-size:16px}
-.nav a:not(.botao){text-decoration:none;padding:10px 0}
-.nav a:not(.botao):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
-.nav .botao{min-height:44px;padding-inline:20px}
-.menu-botao{display:none;background:none;border:0;color:inherit;font:600 16px/1 var(--texto);min-height:48px;padding:0 0 0 24px;cursor:pointer}
-@media (max-width:900px){
-  .topo__linha{min-height:72px}
-  .logo{width:160px}
-  .menu-botao{display:block}
-  .nav{display:none}
-  .topo.aberto{background:var(--branco)}
-  .topo.aberto .nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:absolute;left:0;right:0;top:100%;height:100dvh;background:var(--branco);padding:24px var(--margem)}
-  .topo.aberto .nav a:not(.botao){font-weight:700;font-size:30px;letter-spacing:-.03em;line-height:1.1}
-  .topo.aberto .nav .botao{margin-top:20px;min-height:48px}
-}
-
-/* ---------- abertura ---------- */
-.abertura{position:relative;background:var(--estudio);overflow:hidden}
-.abertura__foto img{width:100%}
-.abertura__texto{display:grid;gap:22px;justify-items:start}
-.abertura__texto .corpo{max-width:28ch;font-size:20px;line-height:1.45}
-@media (min-width:600px){
-  .abertura{height:clamp(560px,58vw,880px);max-height:max(560px,100svh)}
-  .abertura__foto img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:60% 22%}
-  .abertura > .miolo{position:relative;height:100%;display:flex;align-items:flex-end;padding-bottom:56px}
-  .abertura .display{max-width:7em}
-}
-@media (max-width:599px){
-  .abertura__foto img{aspect-ratio:1/1.16;object-fit:cover;object-position:30% 0;margin-top:44px;
-    -webkit-mask-image:linear-gradient(#000 58%,transparent 88%);mask-image:linear-gradient(#000 58%,transparent 88%)}
-  .abertura > .miolo{position:relative;margin-top:-92px;padding-bottom:40px}
-  .abertura__texto{gap:16px}
-  .abertura__texto .corpo{font-size:18px}
-  .abertura .botao{width:100%}
-}
-
-/* ---------- consultoria ---------- */
-.lado{display:grid;gap:20px 64px}
-@media (min-width:821px){.lado{grid-template-columns:1fr 1fr;align-items:end}}
-.ciclo{background:var(--salvia);margin-block:clamp(40px,4.5vw,56px);padding:clamp(20px,4vw,48px)}
-.ciclo svg{width:100%;height:auto;overflow:visible}
-.fibra{color:var(--preto);transition:color .4s ease}
-.anima .fibra{color:#a9bfa4}
-.anima .fibra.feita{color:var(--preto)}
-.meses{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding-top:12px;border-top:1.5px solid var(--preto)}
-.momentos{display:grid;gap:28px 48px}
-.momentos li{display:grid;gap:8px;align-content:start}
-@media (min-width:821px){.momentos{grid-template-columns:repeat(3,1fr)}}
-.outros{margin-top:clamp(40px,4.5vw,56px);max-width:62ch}
-.outros b{font-weight:600;color:var(--preto)}
-
-/* ---------- quem sou ---------- */
-.sobre{display:grid}
-.sobre__foto{position:relative;overflow:hidden;background:var(--papel);container-type:size;aspect-ratio:1/.92}
-.sobre__foto img{position:absolute;max-width:none}
-.sobre__ondas{width:max(150cqw,140cqh);left:52%;top:50%;transform:translate(-50%,-52%)}
-.sobre__retrato{width:max(128cqw,108cqh);left:50%;bottom:0;transform:translateX(-50%)}
-.sobre__texto{padding:64px var(--margem);display:grid;gap:24px;align-content:center;justify-items:start}
-@media (min-width:821px){.sobre{grid-template-columns:1fr 1fr;min-height:max(640px,46vw)}.sobre__foto{aspect-ratio:auto}.sobre__texto{padding:80px clamp(40px,4.5vw,64px)}}
-
-.formacao{width:100%;max-width:520px;font-size:16px;line-height:1.4}
-.formacao li{padding:12px 0;border-top:1px solid var(--linha)}
-
-/* ---------- corra de boa ---------- */
-.corra{display:grid;background:var(--pessego)}
-.corra__arte{position:relative;overflow:hidden;min-height:360px}
-.corra__fibra{position:absolute;width:150%;max-width:none;left:-25%;top:50%;transform:translateY(-50%)}
-.corra__selo{position:absolute;width:min(62%,320px);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg)}
-.corra__texto{padding:72px var(--margem);display:grid;gap:24px;align-content:center;justify-items:start}
-@media (min-width:821px){.corra{grid-template-columns:1fr 1fr;min-height:600px}.corra__arte{order:2}
-  .corra__texto{padding:96px 64px 96px max(48px,calc((100vw - 1296px)/2 + 48px))}}
-
-/* ---------- contato ---------- */
-.contato,.rodape{background:var(--preto);color:var(--branco)}
-.contato .miolo{display:grid;gap:56px 64px}
-.contato__texto{display:grid;gap:28px;justify-items:start;align-content:center}
-.contato .suave,.rodape .suave{color:#b4b4b2}
-.rede,.rodape a{text-underline-offset:5px;text-decoration-thickness:1px}
-.pista{align-self:center}
-.pista__palavra{font-size:38px;letter-spacing:-1px}.pista__frase{font-size:20px}
-@media (min-width:821px){.pista__palavra{font-size:34px}.pista__frase{font-size:15px}}
-.pista svg{width:100%;height:auto;overflow:visible}
-@media (min-width:1000px){.contato .miolo{grid-template-columns:1fr 1.35fr}}
-
-/* ---------- rodapé ---------- */
-.rodape .miolo{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between;padding-block:40px max(40px,env(safe-area-inset-bottom,0px))}
-.rodape nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
-.rodape nav a{text-decoration:none;padding:6px 0}
-.rodape nav a:hover{text-decoration:underline}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
@@ -165,8 +22,8 @@ section{scroll-margin-top:72px}
   <div class="miolo topo__linha">
     <a href="#inicio" aria-label="Stella Maz, início"><img class="logo" src="img/logo-preto.svg" alt="Stella Maz · Biomecânica e bem-estar" width="763" height="209"></a>
     <nav class="nav" id="menu" aria-label="Principal">
-      <a href="#consultoria">Treine comigo</a>
-      <a href="#corra-de-boa">Corra de Boa</a>
+      <a href="consultoria.html">Consultoria</a>
+      <a href="corra-de-boa.html">Corra de Boa</a>
       <a href="#quem-sou">Quem sou</a>
       <a class="botao" href="#contato">Fale comigo</a>
     </nav>
@@ -177,17 +34,23 @@ section{scroll-margin-top:72px}
 <main>
 
 <!-- ===================== ABERTURA ===================== -->
-<section class="abertura" id="inicio">
-  <picture class="abertura__foto">
-    <source media="(max-width:599px)" srcset="img/stella-rastro-alto.webp">
-    <img src="img/stella-rastro-largo.webp" alt="Stella Maz correndo, com um rastro de movimento atrás do corpo" fetchpriority="high">
-  </picture>
-  <div class="miolo">
-    <div class="abertura__texto">
-      <h1 class="display">Treine para durar.</h1>
-      <p class="corpo">Uso força e fisiologia para você treinar por muitos anos.</p>
-      <a class="botao" href="#consultoria">Treine comigo</a>
+<section class="hero" id="inicio" style="--cor:var(--papel)">
+  <div class="hero__fundo" aria-hidden="true">
+    <div class="hero__cena">
+      <img class="hero__ondas" src="img/ondas-preto.svg" alt="">
+      <img class="hero__simbolo" src="img/simbolo-salvia.svg" alt="">
     </div>
+  </div>
+  <div class="hero__texto">
+    <h1 class="display">Treine para durar.</h1>
+    <p class="corpo">Uso força e fisiologia para você treinar por muitos anos.</p>
+    <a class="botao" href="consultoria.html">Treine comigo</a>
+  </div>
+  <div class="hero__cena">
+    <img class="hero__figura hero__figura--corpo" src="img/stella-correndo.webp" alt="Stella Maz correndo" width="540" height="1130" fetchpriority="high">
+    <span class="ponto medida" style="--n:0;left:var(--fx,36%);top:35%;color:var(--branco)" aria-hidden="true">fisiologia</span>
+    <span class="ponto medida" style="--n:1;left:37%;top:88%;color:var(--branco)" aria-hidden="true">força</span>
+    <span class="ponto medida" style="--n:2;left:var(--bx,69%);top:67%" aria-hidden="true">biomecânica</span>
   </div>
 </section>
 
@@ -205,12 +68,7 @@ section{scroll-margin-top:72px}
       </svg>
       <div class="meses medida" aria-hidden="true"><span>mês 1</span><span>mês 2</span><span>mês 3</span></div>
     </div>
-    <ul class="momentos">
-      <li><h3 class="subtitulo">Toda semana</h3><p>Você me conta como foi e eu ajusto o treino.</p></li>
-      <li><h3 class="subtitulo">Todo mês</h3><p>Uma reunião online para rever o plano com calma.</p></li>
-      <li><h3 class="subtitulo">Em 3 ou 6 meses</h3><p>De 2 a 5 treinos por semana, com metas possíveis.</p></li>
-    </ul>
-    <p class="outros suave">Também atendo como <b>personal</b>, em poucas vagas, e em <b>avulsos</b>, para avaliar um movimento ou montar uma planilha.</p>
+    <a class="botao" href="consultoria.html">Conhecer a consultoria</a>
   </div>
 </section>
 
@@ -223,8 +81,8 @@ section{scroll-margin-top:72px}
   <div class="corra__texto">
     <h2 class="titulo">Comece a correr<br>sem medo.</h2>
     <p class="corpo">O Corra de Boa é o meu guia para você começar por conta própria: cinco aulas e uma planilha, com o porquê de cada treino.</p>
-    <p class="medida">turma fundadora, 20 vagas</p>
-    <a class="botao" href="https://ig.me/m/movingstella" target="_blank" rel="noopener">Quero uma vaga</a>
+    <p class="etiqueta">Em breve</p>
+    <a class="botao" href="corra-de-boa.html">Conhecer o guia</a>
   </div>
 </section>
 
@@ -281,96 +139,14 @@ section{scroll-margin-top:72px}
   <div class="miolo">
     <a href="#inicio" aria-label="Stella Maz, início"><img class="logo" src="img/logo-branco.svg" alt="Stella Maz · Biomecânica e bem-estar" width="763" height="209" loading="lazy"></a>
     <nav aria-label="Rodapé">
-      <a href="#consultoria">Consultoria</a>
-      <a href="#corra-de-boa">Corra de Boa</a>
+      <a href="consultoria.html">Consultoria</a>
+      <a href="corra-de-boa.html">Corra de Boa</a>
       <a href="#quem-sou">Quem sou</a>
     </nav>
     <small class="apoio suave">© 2026 Stella Maz</small>
   </div>
 </footer>
 
-<script>
-(function(){
-  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* topo: some ao descer, volta ao subir */
-  var topo = document.getElementById('topo'), mb = document.getElementById('menu-botao'), antes = window.scrollY;
-  function menu(abre){
-    topo.classList.toggle('aberto', abre);
-    mb.setAttribute('aria-expanded', abre);
-    mb.textContent = abre ? 'Fechar' : 'Menu';
-    document.body.style.overflow = abre ? 'hidden' : '';
-  }
-  mb.addEventListener('click', function(){ menu(!topo.classList.contains('aberto')); });
-  document.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click', function(){ menu(false); }); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && topo.classList.contains('aberto')){ menu(false); mb.focus(); } });
-  window.matchMedia('(min-width:901px)').addEventListener('change', function(){ menu(false); });
-  function rolagem(){
-    var y = window.scrollY;
-    topo.classList.toggle('rolou', y > 40);
-    if(Math.abs(y - antes) > 6){ topo.classList.toggle('some', y > antes && y > 200 && !topo.classList.contains('aberto')); antes = y; }
-  }
-  window.addEventListener('scroll', rolagem, {passive:true}); rolagem();
-
-  /* consultoria: as semanas se preenchem uma vez, quando o desenho aparece */
-  var ciclo = document.getElementById('ciclo'), fibras = ciclo.querySelectorAll('.fibra');
-  if(!calmo && 'IntersectionObserver' in window){
-    ciclo.classList.add('anima');
-    var obs = new IntersectionObserver(function(es){
-      if(!es[0].isIntersecting) return;
-      obs.disconnect();
-      fibras.forEach(function(f,i){ setTimeout(function(){ f.classList.add('feita'); }, 200 + i*160); });
-    }, {threshold:.5});
-    obs.observe(ciclo);
-  }
-
-  /* pista: o corredor passa pelas áreas de trabalho */
-  var raia = document.getElementById('raia-corredor'), cor = document.getElementById('corredor');
-  var gEst = document.getElementById('estacoes'), palavra = document.getElementById('pista-palavra'), frase = document.getElementById('pista-frase');
-  var NS = 'http://www.w3.org/2000/svg';
-  var estacoes = [
-    ['Fisiologia','o corpo se adapta em semanas'],
-    ['Biomecânica','cadência, pisada e alinhamento'],
-    ['Força','músculo forte protege articulação'],
-    ['Corrida','constância antes de distância'],
-    ['CrossFit','a escala certa para cada pessoa'],
-    ['Musculação','carga que sobe sem pressa']
-  ];
-  var L = raia.getTotalLength(), marcas = [], atual = -1;
-  estacoes.forEach(function(e,i){
-    var d = L*(i+0.5)/estacoes.length, p = raia.getPointAtLength(d);
-    var c = document.createElementNS(NS,'circle');
-    c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',5);
-    c.setAttribute('stroke','#ffffff'); c.setAttribute('stroke-width','2'); gEst.appendChild(c);
-    marcas.push({d:d, c:c});
-  });
-  function ativar(i){
-    if(i === atual) return; atual = i;
-    marcas.forEach(function(m,k){ m.c.setAttribute('fill', k===i ? '#ffffff' : '#111111'); });
-    if(i < 0) return;
-    palavra.textContent = estacoes[i][0]; frase.textContent = estacoes[i][1];
-  }
-  marcas.forEach(function(m){ m.c.setAttribute('fill','#111111'); });
-  if(calmo){ ativar(0); }
-  else {
-    var t0 = null, visivel = false, acumulado = 0;
-    function volta(t){
-      if(!visivel){ t0 = null; return; }
-      if(t0 !== null) acumulado += Math.min(t - t0, 100);
-      t0 = t;
-      var d = (acumulado/1000*70) % L, p = raia.getPointAtLength(d);
-      cor.setAttribute('cx', p.x); cor.setAttribute('cy', p.y);
-      var k = acumulado/1000*70 > L ? marcas.length-1 : -1;
-      marcas.forEach(function(m,j){ if(d >= m.d) k = j; });
-      ativar(k);
-      requestAnimationFrame(volta);
-    }
-    new IntersectionObserver(function(es){
-      var v = es[es.length-1].isIntersecting;
-      if(v && !visivel){ visivel = true; requestAnimationFrame(volta); } else { visivel = v; }
-    }).observe(document.getElementById('pista-svg'));
-  }
-})();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
