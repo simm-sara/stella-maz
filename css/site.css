@@ -223,13 +223,6 @@ section{scroll-margin-top:72px}
 .formato--salvia .formato__arte{width:420px;right:-90px;top:-50px}
 .formato--papel .formato__arte{height:165%;width:auto;right:-3%;top:6%}
 .formato--papel p{max-width:21ch}
-.pontual{display:grid;gap:16px;margin-top:56px}
-.pontual__texto{display:grid;gap:8px;align-content:center;padding-bottom:16px}
-.pontual__texto p{max-width:30ch}
-.pontual article{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;min-height:180px;padding:clamp(24px,2.4vw,32px);border:1.5px solid var(--preto)}
-.pontual article > div{display:grid;gap:8px}
-.pontual h4{margin:0}
-.pontual img{width:72px;height:104px;object-fit:contain}
 @media (max-width:599px){
   .formato{align-content:start;gap:12px;min-height:420px}
   .formato--salvia .formato__arte{width:340px;right:-70px;top:190px}
@@ -237,5 +230,4 @@ section{scroll-margin-top:72px}
   .formato--papel .formato__arte{height:680px;right:50%;top:190px;transform:translateX(50%)}
   .formato--salvia p,.formato--papel p{max-width:30ch}
 }
-@media (min-width:600px){.pontual{grid-template-columns:1fr 1fr}.pontual__texto{grid-column:1/-1}}
-@media (min-width:1280px){.formatos{grid-template-columns:1.35fr 1fr}.pontual{grid-template-columns:repeat(3,1fr)}.pontual__texto{grid-column:auto}}
+@media (min-width:1280px){.formatos{grid-template-columns:1.35fr 1fr}}
