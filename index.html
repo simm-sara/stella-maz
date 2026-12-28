@@ -109,25 +109,30 @@
 <section class="contato secao" id="contato">
   <div class="miolo">
     <div class="contato__texto">
-      <h2 class="titulo">Treine com quem explica o porquê.</h2>
+      <h2 class="titulo">Por fora, o treino.<br>Por dentro, o porquê.</h2>
       <p class="corpo">Primeiro a gente conversa por 15 minutos sobre seu objetivo e sua rotina. Se fizer sentido, começamos pelo seu mapeamento.</p>
       <a class="botao botao--claro" href="https://ig.me/m/movingstella" target="_blank" rel="noopener">Começar o aquecimento <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
       <p><a class="rede" href="https://instagram.com/movingstella" target="_blank" rel="noopener">@movingstella no Instagram</a></p>
     </div>
     <div class="pista">
-      <svg id="pista-svg" viewBox="130 38 540 304" role="img" aria-label="Pista de corrida com as áreas que eu trabalho: fisiologia, biomecânica, força, corrida, CrossFit e musculação">
-        <g fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.5">
-          <rect x="140" y="50" width="520" height="280" rx="140"/>
+      <svg id="pista-svg" viewBox="130 38 540 304" role="img" aria-label="Pista de corrida. Na raia de fora, o que você vê: corrida, musculação e CrossFit. Na raia de dentro, o que faz cada treino funcionar: biomecânica, fisiologia e força.">
+        <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5">
           <rect x="158" y="68" width="484" height="244" rx="122"/>
           <rect x="176" y="86" width="448" height="208" rx="104"/>
-          <rect x="194" y="104" width="412" height="172" rx="86"/>
-          <rect x="212" y="122" width="376" height="136" rx="68"/>
         </g>
-        <path id="raia-corredor" d="M 400 50 L 520 50 A 140 140 0 0 1 520 330 L 280 330 A 140 140 0 0 1 280 50 Z" fill="none"/>
+        <rect x="140" y="50" width="520" height="280" rx="140" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <rect x="194" y="104" width="412" height="172" rx="86" fill="none" stroke="#d3e3cf" stroke-width="2"/>
         <g id="estacoes"></g>
-        <circle id="corredor" r="10" fill="#d3e3cf" stroke="#111111" stroke-width="4" cx="400" cy="50"/>
-        <text id="pista-palavra" x="400" y="190" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" class="pista__palavra" fill="#ffffff">400 metros</text>
-        <text id="pista-frase" x="400" y="218" text-anchor="middle" font-family="Archivo, sans-serif" class="pista__frase" fill="#b4b4b2">uma volta de cada vez</text>
+        <line id="corte" x1="400" y1="50" x2="400" y2="104" stroke="#ffffff" stroke-width="2"/>
+        <circle id="corredor" r="10" fill="#ffffff" stroke="#111111" stroke-width="4" cx="400" cy="50"/>
+        <circle id="corredor-dentro" r="10" fill="#d3e3cf" stroke="#111111" stroke-width="4" cx="400" cy="104"/>
+        <g text-anchor="middle">
+          <text x="306" y="160" class="pista__rotulo" fill="#b4b4b2">por fora</text>
+          <text x="306" y="192" class="pista__palavra" id="pista-fora" fill="#ffffff">Corrida</text>
+          <text x="494" y="160" class="pista__rotulo" fill="#b4b4b2">por dentro</text>
+          <text x="494" y="192" class="pista__palavra" id="pista-dentro" fill="#d3e3cf">Biomecânica</text>
+          <text x="400" y="236" class="pista__frase" id="pista-frase" fill="#ffffff">como cada passada chega ao corpo</text>
+        </g>
       </svg>
     </div>
   </div>

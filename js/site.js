@@ -33,52 +33,62 @@
     obs.observe(ciclo);
   }
 
-  /* pista: o corredor passa pelas áreas de trabalho */
-  var raia = document.getElementById('raia-corredor');
-  if(!raia) return;
-  var cor = document.getElementById('corredor');
-  var gEst = document.getElementById('estacoes'), palavra = document.getElementById('pista-palavra'), frase = document.getElementById('pista-frase');
+  /* pista: a raia de fora é o treino que se vê; a de dentro, o que faz ele funcionar */
+  var svg = document.getElementById('pista-svg');
+  if(!svg) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var estacoes = [
-    ['Fisiologia','o corpo se adapta em semanas'],
-    ['Biomecânica','cadência, pisada e alinhamento'],
-    ['Força','músculo forte protege articulação'],
-    ['Corrida','constância antes de distância'],
-    ['CrossFit','a escala certa para cada pessoa'],
-    ['Musculação','carga que sobe sem pressa']
+  var fora = document.getElementById('corredor'), dentro = document.getElementById('corredor-dentro'), corte = document.getElementById('corte');
+  var tFora = document.getElementById('pista-fora'), tDentro = document.getElementById('pista-dentro'), tFrase = document.getElementById('pista-frase');
+  var gEst = document.getElementById('estacoes');
+  var pares = [
+    ['Corrida','Biomecânica','como cada passada chega ao corpo'],
+    ['Musculação','Fisiologia','como o músculo se adapta à carga'],
+    ['CrossFit','Força','o que sustenta cada movimento']
   ];
-  var L = raia.getTotalLength(), marcas = [], atual = -1;
-  estacoes.forEach(function(e,i){
-    var d = L*(i+0.5)/estacoes.length, p = raia.getPointAtLength(d);
+  var RF = 140, RD = 86, MEIA = 120, CURVA = Math.PI*RF, L = 4*MEIA + 2*CURVA, atual = -1;
+  /* posição na raia de raio r, medida pela raia de fora, para os dois pontos andarem alinhados */
+  function ponto(d, r){
+    var a;
+    if(d < MEIA) return [400 + d, 190 - r];
+    d -= MEIA;
+    if(d < CURVA){ a = d/RF; return [400 + MEIA + r*Math.sin(a), 190 - r*Math.cos(a)]; }
+    d -= CURVA;
+    if(d < 2*MEIA) return [400 + MEIA - d, 190 + r];
+    d -= 2*MEIA;
+    if(d < CURVA){ a = d/RF; return [400 - MEIA - r*Math.sin(a), 190 + r*Math.cos(a)]; }
+    return [400 - MEIA + d - CURVA, 190 - r];
+  }
+  function marca(p, cor){
     var c = document.createElementNS(NS,'circle');
-    c.setAttribute('cx',p.x); c.setAttribute('cy',p.y); c.setAttribute('r',5);
-    c.setAttribute('stroke','#ffffff'); c.setAttribute('stroke-width','2'); gEst.appendChild(c);
-    marcas.push({d:d, c:c});
+    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r',5);
+    c.setAttribute('fill','#111111'); c.setAttribute('stroke',cor); c.setAttribute('stroke-width','2');
+    gEst.appendChild(c);
+  }
+  pares.forEach(function(_,i){
+    var d = L*i/pares.length;
+    marca(ponto(d, RF), '#ffffff'); marca(ponto(d, RD), '#d3e3cf');
   });
-  function ativar(i){
+  function mover(d){
+    var f = ponto(d, RF), n = ponto(d, RD), i = Math.floor(d/L*pares.length);
+    fora.setAttribute('cx',f[0]); fora.setAttribute('cy',f[1]);
+    dentro.setAttribute('cx',n[0]); dentro.setAttribute('cy',n[1]);
+    corte.setAttribute('x1',f[0]); corte.setAttribute('y1',f[1]);
+    corte.setAttribute('x2',n[0]); corte.setAttribute('y2',n[1]);
     if(i === atual) return; atual = i;
-    marcas.forEach(function(m,k){ m.c.setAttribute('fill', k===i ? '#ffffff' : '#111111'); });
-    if(i < 0) return;
-    palavra.textContent = estacoes[i][0]; frase.textContent = estacoes[i][1];
+    tFora.textContent = pares[i][0]; tDentro.textContent = pares[i][1]; tFrase.textContent = pares[i][2];
   }
-  marcas.forEach(function(m){ m.c.setAttribute('fill','#111111'); });
-  if(calmo){ ativar(0); }
-  else {
-    var t0 = null, visivel = false, acumulado = 0;
-    function volta(t){
-      if(!visivel){ t0 = null; return; }
-      if(t0 !== null) acumulado += Math.min(t - t0, 100);
-      t0 = t;
-      var d = (acumulado/1000*70) % L, p = raia.getPointAtLength(d);
-      cor.setAttribute('cx', p.x); cor.setAttribute('cy', p.y);
-      var k = acumulado/1000*70 > L ? marcas.length-1 : -1;
-      marcas.forEach(function(m,j){ if(d >= m.d) k = j; });
-      ativar(k);
-      requestAnimationFrame(volta);
-    }
-    new IntersectionObserver(function(es){
-      var v = es[es.length-1].isIntersecting;
-      if(v && !visivel){ visivel = true; requestAnimationFrame(volta); } else { visivel = v; }
-    }).observe(document.getElementById('pista-svg'));
+  mover(0);
+  if(calmo) return;
+  var t0 = null, visivel = false, acumulado = 0;
+  function volta(t){
+    if(!visivel){ t0 = null; return; }
+    if(t0 !== null) acumulado += Math.min(t - t0, 100);
+    t0 = t;
+    mover((acumulado/1000*90) % L);
+    requestAnimationFrame(volta);
   }
+  new IntersectionObserver(function(es){
+    var v = es[es.length-1].isIntersecting;
+    if(v && !visivel){ visivel = true; requestAnimationFrame(volta); } else { visivel = v; }
+  }).observe(svg);
 })();
