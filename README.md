@@ -31,13 +31,18 @@ No DNS do Registro.br:
 
 Em **Settings → Pages**, a opção **Enforce HTTPS** precisa estar marcada. O endereço também aparece nas tags `og:url` e `og:image` das três páginas.
 
+### Endereços das páginas
+
+O GitHub Pages abre `consultoria.html` em `/consultoria`, sem o final `.html`. Nos links entre as páginas, use o endereço curto (`href="consultoria"`). Esses links não funcionam abrindo o arquivo direto do computador, só em um servidor.
+
 ## Estrutura
 
 | Arquivo | O que é |
 |---|---|
 | `index.html` | Página inicial |
-| `consultoria.html` | Página da consultoria |
-| `corra-de-boa.html` | Página do guia, com a compra marcada como "em breve" |
+| `consultoria.html` | Página da consultoria, em `/consultoria` |
+| `corradeboa.html` | Página do guia, em `/corradeboa`, com a compra marcada como "em breve" |
+| `corra-de-boa.html` | Só redireciona o endereço antigo para `/corradeboa` |
 | `css/site.css`, `js/site.js` | Estilos e scripts das três páginas |
 | `fonts/` | Archivo (títulos e textos), Fragment Mono (medidas) e Reenie Beanie (nota à mão) |
 | `img/logo-*.svg`, `img/favicon.svg` | Logo oficial e ícone da aba |
@@ -49,7 +54,7 @@ Em **Settings → Pages**, a opção **Enforce HTTPS** precisa estar marcada. O 
 
 ## Abrir a venda do Corra de Boa
 
-Em `corra-de-boa.html`, o cartão de compra tem um comentário que explica onde colocar o link de pagamento. Tire também a fita "em breve" dessa página e da inicial.
+Em `corradeboa.html`, o cartão de compra tem um comentário que explica onde colocar o link de pagamento. Tire também a fita "em breve" dessa página e da inicial.
 
 ## A definir
 
