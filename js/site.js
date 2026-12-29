@@ -43,7 +43,7 @@
     {nome:'por fora', r:140, cor:'#ffffff', raia:document.getElementById('raia-fora'), textos:[
       ['Corrida','constância antes de distância'],
       ['Musculação','carga que sobe sem pressa'],
-      ['CrossFit','a escala certa para cada pessoa']]},
+      ['CrossFit','o exercício adaptado a cada pessoa']]},
     {nome:'por dentro', r:86, cor:'#d3e3cf', raia:document.getElementById('raia-dentro'), textos:[
       ['Biomecânica','como o seu corpo se move'],
       ['Fisiologia','como o seu corpo se adapta'],
