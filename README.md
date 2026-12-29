@@ -11,24 +11,38 @@ O visual segue a [identidade visual 2027](https://claude.ai/artifact/9y4FZniHYTp
 1. No GitHub, abra **Settings → Pages** deste repositório.
 2. Em **Build and deployment**, escolha **Source: Deploy from a branch**.
 3. Selecione o branch **`main`** e a pasta **`/ (root)`**, e clique em **Save**.
-4. Em um ou dois minutos o site fica disponível em `https://simm-sara.github.io/stella-maz/`.
+4. Em um ou dois minutos o site fica disponível em `https://stellamaz.com.br/`.
 
 O arquivo `.nojekyll` faz o Pages servir os arquivos como estão, sem processar com Jekyll.
 
-### Domínio próprio (opcional)
+### Domínio próprio
 
-1. Em **Settings → Pages → Custom domain**, informe o domínio (por exemplo, `stellamaz.com.br`). O GitHub cria o arquivo `CNAME` no repositório.
-2. No provedor do domínio, aponte o DNS para o GitHub Pages, como explica a [documentação do GitHub](https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site).
-3. Marque **Enforce HTTPS** quando a opção aparecer.
-4. Troque o endereço nas tags `og:url` e `og:image` das três páginas pelo domínio novo.
+O site usa o domínio **stellamaz.com.br**, registrado no Registro.br. O arquivo `CNAME` guarda essa configuração para o GitHub Pages: não apague.
+
+No DNS do Registro.br:
+
+| Nome | Tipo | Valor |
+|---|---|---|
+| (vazio) | A | `185.199.108.153` |
+| (vazio) | A | `185.199.109.153` |
+| (vazio) | A | `185.199.110.153` |
+| (vazio) | A | `185.199.111.153` |
+| `www` | CNAME | `simm-sara.github.io` |
+
+Em **Settings → Pages**, a opção **Enforce HTTPS** precisa estar marcada. O endereço também aparece nas tags `og:url` e `og:image` das três páginas.
+
+### Endereços das páginas
+
+O GitHub Pages abre `consultoria.html` em `/consultoria`, sem o final `.html`. Nos links entre as páginas, use o endereço curto (`href="consultoria"`). Esses links não funcionam abrindo o arquivo direto do computador, só em um servidor.
 
 ## Estrutura
 
 | Arquivo | O que é |
 |---|---|
 | `index.html` | Página inicial |
-| `consultoria.html` | Página da consultoria |
-| `corra-de-boa.html` | Página do guia, com a compra marcada como "em breve" |
+| `consultoria.html` | Página da consultoria, em `/consultoria` |
+| `corradeboa.html` | Página do guia, em `/corradeboa`, com a compra marcada como "em breve" |
+| `corra-de-boa.html` | Só redireciona o endereço antigo para `/corradeboa` |
 | `css/site.css`, `js/site.js` | Estilos e scripts das três páginas |
 | `fonts/` | Archivo (títulos e textos), Fragment Mono (medidas) e Reenie Beanie (nota à mão) |
 | `img/logo-*.svg`, `img/favicon.svg` | Logo oficial e ícone da aba |
@@ -40,7 +54,7 @@ O arquivo `.nojekyll` faz o Pages servir os arquivos como estão, sem processar 
 
 ## Abrir a venda do Corra de Boa
 
-Em `corra-de-boa.html`, o cartão de compra tem um comentário que explica onde colocar o link de pagamento. Tire também a fita "em breve" dessa página e da inicial.
+Em `corradeboa.html`, o cartão de compra tem um comentário que explica onde colocar o link de pagamento. Tire também a fita "em breve" dessa página e da inicial.
 
 ## A definir
 
