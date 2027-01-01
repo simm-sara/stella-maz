@@ -47,7 +47,7 @@ O GitHub Pages abre `consultoria.html` em `/consultoria`, sem o final `.html`. N
 | `fonts/` | Archivo (títulos e textos), Fragment Mono (medidas) e Reenie Beanie (nota à mão) |
 | `img/logo-*.svg`, `img/favicon.svg` | Logo oficial e ícone da aba |
 | `img/stella-*.webp` | Fotos da Stella tratadas em preto e branco |
-| `img/recorte-preto.svg`, `img/ondas-preto.svg` | Grafismos que saem do símbolo do logo |
+| `img/recorte-branco.svg`, `img/recorte-preto.svg`, `img/ondas-preto.svg` | Grafismos que saem do símbolo do logo |
 | `img/simbolo-*.svg`, `img/stella-reticula.svg` | Símbolo e figura em pontos usados nas aberturas |
 | `img/corra-de-boa.svg` | Selo do guia de corrida |
 | `img/compartilhar.jpg` | Imagem que aparece quando o link é compartilhado |
